@@ -3,116 +3,353 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Club Name | Official Website</title>
+  <title>IEEE EMBS at UIC | Student Chapter</title>
+
   <style>
-    /* Basic Reset & Typography */
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.6; color: #333; background: #f9fafb; }
-    
-    /* Navigation */
-    header { background: #772583; color: #fff; padding: 1rem 2rem; position: sticky; top: 0; }
-    nav { max-width: 1000px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
-    nav a { color: #fff; text-decoration: none; margin-left: 1.5rem; font-weight: 500; }
-    nav a:hover { color: #38bdf8; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-    /* Hero Section */
-    .hero { background: #96529a; color: #fff; text-align: center; padding: 5rem 1.5rem; }
-    .hero h1 { font-size: 2.5rem; margin-bottom: 1rem; }
-    .hero p { font-size: 1.2rem; max-width: 600px; margin: 0 auto 2rem; color: #cbd5e1; }
-    .btn { display: inline-block; background: #5d9cc3; color: #FFFFFF; padding: 0.75rem 1.5rem; border-radius: 5px; text-decoration: none; font-weight: bold; }
-    .btn:hover { background: #7dd3fc; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background: #f9fafb;
+    }
 
-    /* Main Content Containers */
-    section { max-width: 1000px; margin: 3rem auto; padding: 0 1.5rem; }
-    h2 { font-size: 1.8rem; margin-bottom: 1.5rem; color: #0f172a; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.5rem; }
-    
-    /* Cards Grid for Events */
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
-    .card { background: #fff; padding: 1.5rem; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
-    .card h3 { margin-bottom: 0.5rem; color: #0284c7; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      padding: 1rem 2rem;
+      color: #fff;
+      background: #772583;
+    }
 
-    /* Join Form */
-    form { background: #fff; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); max-width: 500px; }
-    label { display: block; margin-bottom: 0.5rem; font-weight: 600; }
-    input, textarea { width: 100%; padding: 0.75rem; margin-bottom: 1rem; border: 1px solid #cbd5e1; border-radius: 4px; }
-    button { background: #0284c7; color: #fff; border: none; padding: 0.75rem 1.5rem; border-radius: 4px; cursor: pointer; font-size: 1rem; font-weight: bold; }
-    button:hover { background: #0369a1; }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 1.5rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
 
-    /* Footer */
-    footer { background: #1e293b; color: #94a3b8; text-align: center; padding: 2rem; margin-top: 4rem; }
+    nav > div {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.25rem;
+    }
+
+    nav a {
+      color: #fff;
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    nav a:hover {
+      color: #bae6fd;
+      text-decoration: underline;
+    }
+
+    .hero {
+      padding: 5rem 1.5rem;
+      color: #fff;
+      background: #96529a;
+      text-align: center;
+    }
+
+    .hero h1 {
+      margin-bottom: 1rem;
+      font-size: clamp(2rem, 5vw, 2.5rem);
+      line-height: 1.2;
+    }
+
+    .hero p {
+      max-width: 600px;
+      margin: 0 auto 2rem;
+      font-size: 1.2rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.5rem;
+      border-radius: 5px;
+      color: #0f172a;
+      background: #5d9cc3;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      background: #7dd3fc;
+    }
+
+    section {
+      max-width: 1000px;
+      margin: 3rem auto;
+      padding: 0 1.5rem;
+      scroll-margin-top: 7rem;
+    }
+
+    h2 {
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid #e2e8f0;
+      color: #0f172a;
+      font-size: 1.8rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      padding: 1.5rem;
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: 0 2px 5px rgb(0 0 0 / 5%);
+    }
+
+    .card h3 {
+      margin-bottom: 0.5rem;
+      color: #0369a1;
+    }
+
+    .card p + p,
+    #about p + p {
+      margin-top: 0.5rem;
+    }
+
+    .embs-intro {
+      max-width: 72ch;
+      margin-bottom: 1.5rem;
+    }
+
+    #ieee-embs .grid {
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    }
+
+    #ieee-embs .card {
+      border-top: 3px solid #772583;
+    }
+
+    #ieee-embs a,
+    #about a {
+      color: #772583;
+      font-weight: 600;
+      text-underline-offset: 0.2em;
+    }
+
+    .embs-links {
+      margin-top: 1.25rem;
+    }
+
+    form {
+      max-width: 500px;
+      padding: 2rem;
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: 0 2px 5px rgb(0 0 0 / 5%);
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      margin-bottom: 1rem;
+      padding: 0.75rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      font: inherit;
+    }
+
+    button {
+      padding: 0.75rem 1.5rem;
+      border: 0;
+      border-radius: 4px;
+      color: #fff;
+      background: #0369a1;
+      font: inherit;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #075985;
+    }
+
+    footer {
+      margin-top: 4rem;
+      padding: 2rem;
+      color: #cbd5e1;
+      background: #1e293b;
+      text-align: center;
+    }
+
+    footer a {
+      color: inherit;
+    }
+
+    @media (max-width: 480px) {
+      header {
+        padding-inline: 1rem;
+      }
+
+      nav > div {
+        gap: 0.25rem 0.75rem;
+      }
+
+      section {
+        scroll-margin-top: 9rem;
+      }
+    }
   </style>
 </head>
-<body>
 
-  <!-- Navigation Bar -->
+<body>
   <header>
-    <nav>
-      <strong>🚀 Club Name</strong>
+    <nav aria-label="Main navigation">
+      <strong>IEEE EMBS at UIC</strong>
       <div>
         <a href="#about">About</a>
+        <a href="#ieee-embs">IEEE EMBS</a>
         <a href="#events">Events</a>
         <a href="#join">Join Us</a>
       </div>
     </nav>
   </header>
-  <!-- Hero Banner -->
-  <div class="hero">
-    <h1>Welcome to IEEE EMBS at UIC!</h1>
-    <p>Welcome to the student chapter of the Engineering in Medicine and Biology Society at UIC</p>
-    <a href="#join" class="btn">Become a Member</a>
-  </div>
 
-  <!-- About Section -->
-  <section id="about">
-    <h2>About Us</h2>
-    <p>We are open to undergraduate and graduate students. The chapter offers hands-on experience, professional preparation, and networking opportunities at the intersection of bioengineering and electrical engineering.</p>
-    <p>Intrested in learning more about us? Feel free to check out our socials below!</p>
-    <!-- Social Media Links (need to insert the box)-->
-     
-  </section>
-
-  
-
-  <!-- Upcoming Events Section -->
-  <section id="events">
-    <h2>Upcoming Events</h2>
-    <div class="grid">
-      <div class="card">
-        <h3>Weekly Meetup</h3>
-        <p><strong>When:</strong> Every Wednesday at 6:00 PM</p>
-        <p><strong>Where:</strong> Room 204 / Main Hall</p>
-        <p>Casual hangout, introductions, and planning for upcoming activities.</p>
-      </div>
-      <div class="card">
-        <h3>Beginner Workshop</h3>
-        <p><strong>When:</strong> Saturday, Dec 5 at 1:00 PM</p>
-        <p><strong>Where:</strong> Community Center</p>
-        <p>Hands-on introductory session. No prior experience required!</p>
-      </div>
+  <main>
+    <div class="hero">
+      <h1>Welcome to IEEE EMBS at UIC!</h1>
+      <p>
+        We’re the University of Illinois Chicago student chapter of the
+        IEEE Engineering in Medicine and Biology Society.
+      </p>
+      <a href="#join" class="btn">Join the UIC Chapter</a>
     </div>
-  </section>
 
-  <!-- Membership Sign-up Section -->
-  <section id="join">
-    <h2>Join the Club</h2>
-    <form action="#" method="POST">
-      <label for="name">Full Name</label>
-      <input type="text" id="name" name="name" placeholder="Jane Doe" required>
+    <section id="about">
+      <h2>About Us</h2>
+      <p>
+        We welcome undergraduate and graduate students. Our chapter offers
+        hands-on experience, professional preparation, and networking
+        opportunities at the intersection of bioengineering and electrical
+        engineering.
+      </p>
+      <p>
+        Follow <a href="https://www.instagram.com/embsatuic/">@embsatuic on Instagram</a>
+        for chapter updates.
+      </p>
+      <!-- Add the Discord and Instagram QR codes here. -->
+    </section>
 
-      <label for="email">Email Address</label>
-      <input type="email" id="email" name="email" placeholder="jane@example.com" required>
+    <section id="ieee-embs" aria-labelledby="ieee-embs-heading">
+      <h2 id="ieee-embs-heading">IEEE EMBS Beyond UIC</h2>
+      <p class="embs-intro">
+        Our chapter is part of an international community of students,
+        researchers, and professionals who apply engineering to medicine
+        and biology.
+      </p>
 
-      <label for="interest">Why do you want to join?</label>
-      <textarea id="interest" name="interest" rows="3" placeholder="Tell us a bit about yourself..."></textarea>
+      <div class="grid">
+        <article class="card">
+          <h3>About IEEE EMBS</h3>
+          <p>Learn about the society and its work in biomedical engineering.</p>
+          <p><a href="https://www.embs.org/about/">Get to know IEEE EMBS</a></p>
+        </article>
 
-      <button type="submit">Submit Application</button>
-    </form>
-  </section>
+        <article class="card">
+          <h3>IEEE EMBS Membership</h3>
+          <p>Learn how to become a member of the wider IEEE society.</p>
+          <p>
+            <a href="https://www.ieee.org/membership-catalog/productdetail/showProductDetailPage.html?product=MEMEMB018&amp;refProd=MEMEMB018">
+              View IEEE EMBS membership
+            </a>
+          </p>
+        </article>
 
-  <!-- Footer -->
+        <article class="card">
+          <h3>Conferences and Events</h3>
+          <p>
+            <a href="https://www.embs.org/events/">
+              See upcoming IEEE EMBS events
+            </a>
+          </p>
+          <p><strong>EMBC 2027</strong> · July 11–15 · Singapore</p>
+          <p>
+            Attend technical sessions or explore submitting a paper or research
+            poster to the flagship IEEE EMBS conference.
+          </p>
+          <p><a href="https://embc.embs.org/2027/">View EMBC 2027 details</a></p>
+          <p><a href="https://embc.embs.org/2027/papers/">Read the call for papers</a></p>
+        </article>
+      </div>
+
+      <p class="embs-links">
+        <a href="#join">Get involved with the UIC chapter</a>
+      </p>
+    </section>
+
+    <section id="events">
+      <h2>Upcoming Chapter Events</h2>
+      <!-- Replace these sample events with confirmed chapter events. -->
+      <p>Sample events. Check back for the confirmed chapter schedule.</p>
+
+      <div class="grid">
+        <article class="card">
+          <h3>Weekly Meetup</h3>
+          <p><strong>When:</strong> Every Wednesday at 6:00 PM</p>
+          <p><strong>Where:</strong> Room 204 / Main Hall</p>
+          <p>Casual hangout, introductions, and planning for upcoming activities.</p>
+        </article>
+
+        <article class="card">
+          <h3>Beginner Workshop</h3>
+          <p><strong>When:</strong> Saturday, Dec 5 at 1:00 PM</p>
+          <p><strong>Where:</strong> Community Center</p>
+          <p>Hands-on introductory session. No prior experience required!</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="join">
+      <h2>Join the UIC Chapter</h2>
+      <!-- Replace # with your form submission endpoint before publishing. -->
+      <form action="#" method="POST">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name" autocomplete="name"
+               placeholder="Jane Doe" required>
+
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" autocomplete="email"
+               placeholder="jane@example.com" required>
+
+        <label for="interest">Why do you want to join?</label>
+        <textarea id="interest" name="interest" rows="3"
+                  placeholder="Tell us a bit about yourself..."></textarea>
+
+        <button type="submit">Submit Application</button>
+      </form>
+    </section>
+  </main>
+
   <footer>
-    <p>&copy; 2026 [Club Name]. All rights reserved. | Contact: club@example.com</p>
+    <p>
+      &copy; 2026 IEEE EMBS at UIC ·
+      <a href="mailto:embsatuic@gmail.com">embsatuic@gmail.com</a>
+    </p>
   </footer>
-
 </body>
 </html>
