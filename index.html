@@ -6,11 +6,7 @@
   <title>IEEE EMBS at UIC | Student Chapter</title>
 
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: system-ui, -apple-system, sans-serif;
@@ -38,56 +34,94 @@
       margin: 0 auto;
     }
 
+    .chapter-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .chapter-brand-icon { font-size: 1.35em; line-height: 1; }
+
     nav > div {
       display: flex;
       flex-wrap: wrap;
       gap: 0.5rem 1.25rem;
     }
 
-    nav a {
-      color: #fff;
-      font-weight: 500;
-      text-decoration: none;
-    }
+    nav a { color: #fff; font-weight: 500; text-decoration: none; }
+    nav a:hover { color: #bae6fd; text-decoration: underline; }
 
-    nav a:hover {
-      color: #bae6fd;
-      text-decoration: underline;
-    }
-
+    /* Hero photo carousel */
     .hero {
-      padding: 5rem 1.5rem;
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      min-height: clamp(24rem, 56vh, 38rem);
+      padding: clamp(2rem, 5vw, 5rem) max(1.5rem, calc((100% - 952px) / 2));
       color: #fff;
-      background: #96529a;
+      background: #29142e;
       text-align: center;
+    }
+
+    .hero-photos, .hero-photos img, .hero::before {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .hero-photos { z-index: -2; }
+
+    .hero-photos img {
+      object-fit: cover;
+      object-position: var(--focus, 50% 52%);
+      opacity: 0;
+      transition: opacity 800ms ease;
+    }
+
+    .hero-photos .is-current { opacity: 1; }
+
+    .hero::before {
+      content: "";
+      z-index: -1;
+      background:
+        linear-gradient(0deg, rgb(24 12 31 / 62%), rgb(24 12 31 / 58%)),
+        radial-gradient(ellipse at center, rgb(24 12 31 / 25%), transparent 75%);
     }
 
     .hero h1 {
       margin-bottom: 1rem;
       font-size: clamp(2rem, 5vw, 2.5rem);
-      line-height: 1.2;
+      line-height: 1.04;
+      letter-spacing: -0.045em;
     }
 
     .hero p {
       max-width: 600px;
-      margin: 0 auto 2rem;
-      font-size: 1.2rem;
+      margin: 0 auto 1.5rem;
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
     }
 
     .btn {
       display: inline-block;
       padding: 0.75rem 1.5rem;
       border-radius: 5px;
-      color: #0f172a;
-      background: #5d9cc3;
+      color: #521b5e;
+      background: #fff;
       font-weight: bold;
       text-decoration: none;
     }
 
-    .btn:hover {
-      background: #7dd3fc;
+    .btn:hover { background: #f1e0f5; }
+    .hero :focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-photos img { transition: none; }
     }
 
+    /* Chapter sections and resource cards */
     section {
       max-width: 1000px;
       margin: 3rem auto;
@@ -116,40 +150,25 @@
       box-shadow: 0 2px 5px rgb(0 0 0 / 5%);
     }
 
-    .card h3 {
-      margin-bottom: 0.5rem;
-      color: #0369a1;
-    }
-
-    .card p + p,
-    #about p + p {
-      margin-top: 0.5rem;
-    }
-
-    .embs-intro {
-      max-width: 72ch;
-      margin-bottom: 1.5rem;
-    }
+    .card h3 { margin-bottom: 0.5rem; color: #0369a1; }
+    .card p + p, #about p + p { margin-top: 0.5rem; }
+    .embs-intro { max-width: 72ch; margin-bottom: 1.5rem; }
 
     #ieee-embs .grid {
       grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
     }
 
-    #ieee-embs .card {
-      border-top: 3px solid #772583;
-    }
+    #ieee-embs .card { border-top: 3px solid #772583; }
 
-    #ieee-embs a,
-    #about a {
+    #ieee-embs a, #about a {
       color: #772583;
       font-weight: 600;
       text-underline-offset: 0.2em;
     }
 
-    .embs-links {
-      margin-top: 1.25rem;
-    }
+    .embs-links { margin-top: 1.25rem; }
 
+    /* Chapter signup */
     form {
       max-width: 500px;
       padding: 2rem;
@@ -158,14 +177,9 @@
       box-shadow: 0 2px 5px rgb(0 0 0 / 5%);
     }
 
-    label {
-      display: block;
-      margin-bottom: 0.5rem;
-      font-weight: 600;
-    }
+    label { display: block; margin-bottom: 0.5rem; font-weight: 600; }
 
-    input,
-    textarea {
+    input, textarea {
       width: 100%;
       margin-bottom: 1rem;
       padding: 0.75rem;
@@ -185,9 +199,7 @@
       cursor: pointer;
     }
 
-    button:hover {
-      background: #075985;
-    }
+    button:hover { background: #075985; }
 
     footer {
       margin-top: 4rem;
@@ -197,22 +209,12 @@
       text-align: center;
     }
 
-    footer a {
-      color: inherit;
-    }
+    footer a { color: inherit; }
 
     @media (max-width: 480px) {
-      header {
-        padding-inline: 1rem;
-      }
-
-      nav > div {
-        gap: 0.25rem 0.75rem;
-      }
-
-      section {
-        scroll-margin-top: 9rem;
-      }
+      header { padding-inline: 1rem; }
+      nav > div { gap: 0.25rem 0.75rem; }
+      section { scroll-margin-top: 9rem; }
     }
   </style>
 </head>
@@ -220,7 +222,10 @@
 <body>
   <header>
     <nav aria-label="Main navigation">
-      <strong>IEEE EMBS at UIC</strong>
+      <strong class="chapter-brand">
+        <span class="chapter-brand-icon" aria-hidden="true">&#x1F9EC;</span>
+        IEEE EMBS at UIC
+      </strong>
       <div>
         <a href="#about">About</a>
         <a href="#ieee-embs">IEEE EMBS</a>
@@ -232,12 +237,25 @@
 
   <main>
     <div class="hero">
-      <h1>Welcome to IEEE EMBS at UIC!</h1>
-      <p>
-        We’re the University of Illinois Chicago student chapter of the
-        IEEE Engineering in Medicine and Biology Society.
-      </p>
-      <a href="#join" class="btn">Join the UIC Chapter</a>
+      <!-- Photos are listed in the order the carousel displays them. -->
+      <div class="hero-photos" aria-hidden="true">
+        <img class="is-current" src="pics%20!!/Image.jpg" alt=""
+             fetchpriority="high" style="--focus: 67% 48%">
+        <img src="pics%20!!/Image%20(3).jpg" alt="" style="--focus: 56% 52%">
+        <img src="pics%20!!/Image%20(2).jpg" alt="" style="--focus: 73% 49%">
+        <img src="pics%20!!/Image%20(5).jpg" alt="" style="--focus: 61% 58%">
+        <img src="pics%20!!/Image%20(4).jpg" alt="" style="--focus: 45% 55%">
+        <img src="pics%20!!/Image%20(6).jpg" alt="" style="--focus: 65% 57%">
+      </div>
+
+      <div>
+        <h1>Welcome to IEEE EMBS at UIC!</h1>
+        <p>
+          The University of Illinois Chicago student chapter of the IEEE
+          Engineering in Medicine and Biology Society.
+        </p>
+        <a href="#join" class="btn">Join the UIC Chapter</a>
+      </div>
     </div>
 
     <section id="about">
@@ -351,5 +369,19 @@
       <a href="mailto:embsatuic@gmail.com">embsatuic@gmail.com</a>
     </p>
   </footer>
+
+  <script>
+    const photos = [...document.querySelectorAll(".hero-photos img")];
+    const rotationDelay = 10000;
+    let currentPhoto = 0;
+
+    if (photos.length > 1) {
+      window.setInterval(() => {
+        photos[currentPhoto].classList.remove("is-current");
+        currentPhoto = (currentPhoto + 1) % photos.length;
+        photos[currentPhoto].classList.add("is-current");
+      }, rotationDelay);
+    }
+  </script>
 </body>
 </html>
