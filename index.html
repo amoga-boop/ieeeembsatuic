@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Club Name | Official Website</title>
+  <style>
+    /* Basic Reset & Typography */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.6; color: #333; background: #f9fafb; }
+    
+    /* Navigation */
+    header { background: #772583; color: #fff; padding: 1rem 2rem; position: sticky; top: 0; }
+    nav { max-width: 1000px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+    nav a { color: #fff; text-decoration: none; margin-left: 1.5rem; font-weight: 500; }
+    nav a:hover { color: #38bdf8; }
+
+    /* Hero Section */
+    .hero { background: #96529a; color: #fff; text-align: center; padding: 5rem 1.5rem; }
+    .hero h1 { font-size: 2.5rem; margin-bottom: 1rem; }
+    .hero p { font-size: 1.2rem; max-width: 600px; margin: 0 auto 2rem; color: #cbd5e1; }
+    .btn { display: inline-block; background: #5d9cc3; color: #FFFFFF; padding: 0.75rem 1.5rem; border-radius: 5px; text-decoration: none; font-weight: bold; }
+    .btn:hover { background: #7dd3fc; }
+
+    /* Main Content Containers */
+    section { max-width: 1000px; margin: 3rem auto; padding: 0 1.5rem; }
+    h2 { font-size: 1.8rem; margin-bottom: 1.5rem; color: #0f172a; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.5rem; }
+    
+    /* Cards Grid for Events */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+    .card { background: #fff; padding: 1.5rem; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+    .card h3 { margin-bottom: 0.5rem; color: #0284c7; }
+
+    /* Join Form */
+    form { background: #fff; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); max-width: 500px; }
+    label { display: block; margin-bottom: 0.5rem; font-weight: 600; }
+    input, textarea { width: 100%; padding: 0.75rem; margin-bottom: 1rem; border: 1px solid #cbd5e1; border-radius: 4px; }
+    button { background: #0284c7; color: #fff; border: none; padding: 0.75rem 1.5rem; border-radius: 4px; cursor: pointer; font-size: 1rem; font-weight: bold; }
+    button:hover { background: #0369a1; }
+
+    /* Footer */
+    footer { background: #1e293b; color: #94a3b8; text-align: center; padding: 2rem; margin-top: 4rem; }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header>
+    <nav>
+      <strong>🚀 Club Name</strong>
+      <div>
+        <a href="#about">About</a>
+        <a href="#events">Events</a>
+        <a href="#join">Join Us</a>
+      </div>
+    </nav>
+  </header>
+  <!-- Hero Banner -->
+  <div class="hero">
+    <h1>Welcome to IEEE EMBS at UIC!</h1>
+    <p>Welcome to the student chapter of the Engineering in Medicine and Biology Society at UIC</p>
+    <a href="#join" class="btn">Become a Member</a>
+  </div>
+
+  <!-- About Section -->
+  <section id="about">
+    <h2>About Us</h2>
+    <p>We are open to undergraduate and graduate students. The chapter offers hands-on experience, professional preparation, and networking opportunities at the intersection of bioengineering and electrical engineering.</p>
+    <p>Intrested in learning more about us? Feel free to check out our socials below!</p>
+    <!-- Social Media Links (need to insert the box)-->
+     
+  </section>
+
+  
+
+  <!-- Upcoming Events Section -->
+  <section id="events">
+    <h2>Upcoming Events</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Weekly Meetup</h3>
+        <p><strong>When:</strong> Every Wednesday at 6:00 PM</p>
+        <p><strong>Where:</strong> Room 204 / Main Hall</p>
+        <p>Casual hangout, introductions, and planning for upcoming activities.</p>
+      </div>
+      <div class="card">
+        <h3>Beginner Workshop</h3>
+        <p><strong>When:</strong> Saturday, Dec 5 at 1:00 PM</p>
+        <p><strong>Where:</strong> Community Center</p>
+        <p>Hands-on introductory session. No prior experience required!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Membership Sign-up Section -->
+  <section id="join">
+    <h2>Join the Club</h2>
+    <form action="#" method="POST">
+      <label for="name">Full Name</label>
+      <input type="text" id="name" name="name" placeholder="Jane Doe" required>
+
+      <label for="email">Email Address</label>
+      <input type="email" id="email" name="email" placeholder="jane@example.com" required>
+
+      <label for="interest">Why do you want to join?</label>
+      <textarea id="interest" name="interest" rows="3" placeholder="Tell us a bit about yourself..."></textarea>
+
+      <button type="submit">Submit Application</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 [Club Name]. All rights reserved. | Contact: club@example.com</p>
+  </footer>
+
+</body>
+</html>
